@@ -6,6 +6,8 @@ const Hero: React.FC = () => {
   const { scrollY } = useScroll();
   const y1 = useTransform(scrollY, [0, 1000], [0, 90]);
   const textY = useTransform(scrollY, [0, 1000], [0, 180]);
+  const stripY1 = useTransform(scrollY, [0, 1000], [0, 40]);
+  const stripY2 = useTransform(scrollY, [0, 1000], [0, 60]);
 
   return (
     <section id="home" className="relative min-h-[100svh] w-full flex flex-col items-center justify-start bg-brand-light text-brand-charcoal overflow-hidden pt-36 md:pt-18">
@@ -13,23 +15,23 @@ const Hero: React.FC = () => {
       {/* Background Image & Large Text Area */}
       <div className="relative w-full flex-grow mt-12 md:mt-16 flex items-end justify-center z-10 min-h-[40vh]">
         
-        {/* Huge Subtle Text */}
+        {/* Huge Subtle Text (Deepest layer) */}
         <motion.div 
           style={{ y: textY }}
           initial={{ opacity: 0, scale: 0.85 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 2, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
-          className="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden pb-10"
+          className="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden pb-10 z-0"
         >
           <span className="text-[20vw] font-sans font-black text-brand-charcoal/[0.04] tracking-tighter leading-none translate-y-10">
             UJJAWAL
           </span>
         </motion.div>
 
-        {/* Foreground Character Image */}
+        {/* Foreground Character Image (Layered in front of the diagonal strips) */}
         <motion.div 
           style={{ y: y1 }}
-          className="relative z-10 w-[90%] md:w-[425px] max-w-[600px] flex justify-center items-end bottom-0 pb-16"
+          className="relative z-10 w-[90%] md:w-[425px] max-w-[600px] flex justify-center items-end bottom-0 pb-16 pointer-events-none"
         >
           <motion.div
             initial={{ opacity: 0, y: 150 }}
@@ -40,10 +42,10 @@ const Hero: React.FC = () => {
             <img 
               src="/me4.png" 
               alt="Ujjawal" 
-              className="w-full aspect-[784/1172] object-cover object-top grayscale mix-blend-multiply"
+              className="w-full aspect-[784/1172] object-cover object-top grayscale"
               style={{ 
-                maskImage: 'linear-gradient(to bottom, rgba(184, 177, 177, 1) 50%, rgba(0,0,0,0) 100%)',
-                WebkitMaskImage: 'linear-gradient(to bottom, rgba(0,0,0,1) 50%, rgba(0,0,0,0) 100%)' 
+                maskImage: 'linear-gradient(to bottom, rgba(0,0,0,1) 60%, rgba(0,0,0,0) 100%)',
+                WebkitMaskImage: 'linear-gradient(to bottom, rgba(0,0,0,1) 60%, rgba(0,0,0,0) 100%)' 
               }}
             />
           </motion.div>

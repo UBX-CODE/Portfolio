@@ -23,13 +23,22 @@ export const RESUME_DATA = {
   ] as SkillCategory[],
   projects: [
     {
+      title: "Cloudora",
+      type: "Video Conferencing App",
+      description: "Cloudora is a modern cloud storage and digital asset management platform engineered for speed, privacy, and minimalist aesthetics.",
+      technologies: ["React.js", "TailwindCSS", "Node.js", "Express.js", "TypeScript", "PostgresSQL", "Redis", "RoboMQ"],
+      link: "https://github.com/UBX-CODE/Cloudora",
+      link2: "https://cloudoraa.vercel.app",
+      images: [ "/Cloudora.png"]
+    },
+    {
       title: "FrogMeet",
       type: "Video Conferencing App",
       description: "FrogMeet is a real-time video conferencing platform built with WebRTC and Socket.IO. It enables users to create and join meetings, preview audio and video before joining, and collaborate with features like live chat, screen sharing, participant management, and host controls.",
       technologies: ["React.js", "TailwindCSS", "Node.js", "Express.js", "TypeScript", "PostgresSQL", "Socket.io", "WebRTC"],
       link: "https://github.com/UBX-CODE/FrogMeet",
       link2: "https://frog-meet.vercel.app",
-      images: ["/3.png", "/heropage.png"]
+      images: ["/3.png"]
     },
     {
       title: "DevOS",
@@ -38,7 +47,7 @@ export const RESUME_DATA = {
       technologies: ["React.js", "TailwindCSS", "Node.js", "Express.js", "MongoDB", "GraphQL"],
       link: "https://github.com/UBX-CODE/DevOS",
       link2: "https://dev-os-iota.vercel.app",
-      images: ["/LandingPage.png", "/Dashboard.png"]
+      images: ["/LandingPage.png"]
     }
   ] as Project[],
   certifications: [
