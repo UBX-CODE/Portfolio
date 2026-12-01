@@ -1,11 +1,22 @@
-import React, { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import React, { useRef, useState } from 'react';
+import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
 import useMeasure from 'react-use-measure';
 import { RESUME_DATA } from '../data';
 import { ExternalLink, Github, ArrowUpRight } from 'lucide-react';
 import { ScrollReveal } from './ui/ScrollReveal';
+import { Project } from '../types';
+import ProjectDetail from './ProjectDetail';
 
-const ProjectCard = ({ project, index }: { project: any; index: number; key?: any }) => {
+const ProjectCard = ({
+  project,
+  index,
+  onSelect,
+}: {
+  project: Project;
+  index: number;
+  onSelect: (index: number) => void;
+  key?: any;
+}) => {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const numberY = useTransform(scrollYProgress, [0, 1], ["-20%", "20%"]);
@@ -78,29 +89,39 @@ const ProjectCard = ({ project, index }: { project: any; index: number; key?: an
           <span className="absolute bottom-0 left-0 -translate-x-1/2 translate-y-1/2 text-brand-charcoal/40 font-mono text-xs select-none pointer-events-none z-20">+</span>
           <span className="absolute bottom-0 right-0 translate-x-1/2 translate-y-1/2 text-brand-charcoal/40 font-mono text-xs select-none pointer-events-none z-20">+</span>
 
-          {/* Media with ScrollReveal and subtle parallax */}
-            <motion.div style={{ y: imgY }} className="w-full h-full overflow-hidden relative border border-dashed border-brand-charcoal/15 bg-brand-charcoal/[0.02]">
-              {project.video ? (
-                <video
-                  src={project.video}
-                  poster={project.images?.[0]}
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  className="w-full h-full shadow-sm md:shadow-2xl transition-all duration-1000 ease-out scale-100 hover:scale-105"
-                />
-              ) : project.images && project.images.length > 0 ? (
+          {/* Media with ScrollReveal, subtle parallax, and click-to-open */}
+            <motion.div
+              style={{ y: imgY }}
+              role="button"
+              tabIndex={0}
+              aria-label={`Open ${project.title} project details`}
+              onClick={() => onSelect(index)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  onSelect(index);
+                }
+              }}
+              className="group/media w-full h-full overflow-hidden relative border border-dashed border-brand-charcoal/15 bg-brand-charcoal/[0.02] cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand-charcoal/30"
+            >
+              {project.images && project.images.length > 0 ? (
                 <img
                   src={project.images[0]}
                   alt={project.title}
-                  className="w-full h-full object-cover shadow-sm md:shadow-2xl transition-all duration-1000 ease-out scale-100 hover:scale-105"
+                  className="w-full h-full object-cover shadow-sm md:shadow-2xl transition-all duration-1000 ease-out scale-100 group-hover/media:scale-105"
                 />
               ) : (
                 <div className="w-full h-full flex items-center justify-center font-playfair italic text-brand-charcoal/20 text-2xl">
                   No Image Available
                 </div>
               )}
+
+              {/* Interactive Hover Indicator */}
+              <div className="pointer-events-none absolute inset-0 bg-brand-charcoal/0 group-hover/media:bg-brand-charcoal/10 transition-colors duration-300 flex items-end justify-end p-4">
+                <span className="inline-flex items-center gap-1.5 bg-brand-light/95 backdrop-blur-sm text-brand-charcoal border border-dashed border-brand-charcoal/25 px-3.5 py-1.5 text-[10px] font-mono uppercase tracking-widest opacity-0 translate-y-2 group-hover/media:opacity-100 group-hover/media:translate-y-0 transition-all duration-300 shadow-sm">
+                  View Case Study <ArrowUpRight size={12} />
+                </span>
+              </div>
             </motion.div>
         </div>
       </div>
@@ -111,6 +132,7 @@ const ProjectCard = ({ project, index }: { project: any; index: number; key?: an
 const Projects: React.FC = () => {
   const containerRef = useRef<HTMLElement>(null);
   const [measureRef, bounds] = useMeasure();
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
 
   const setRefs = (el: HTMLElement | null) => {
     containerRef.current = el;
@@ -224,10 +246,28 @@ const Projects: React.FC = () => {
 
         <div className="flex flex-col gap-32 md:gap-48">
           {RESUME_DATA.projects.map((project, index) => (
-            <ProjectCard key={index} project={project} index={index} />
+            <ProjectCard
+              key={index}
+              project={project}
+              index={index}
+              onSelect={setSelectedIndex}
+            />
           ))}
         </div>
       </div>
+
+      {/* Expanding Section Detail Overlay */}
+      <AnimatePresence>
+        {selectedIndex !== null && (
+          <ProjectDetail
+            project={RESUME_DATA.projects[selectedIndex]}
+            index={selectedIndex}
+            totalProjects={RESUME_DATA.projects.length}
+            onClose={() => setSelectedIndex(null)}
+            onSelectProject={setSelectedIndex}
+          />
+        )}
+      </AnimatePresence>
     </section>
   );
 };

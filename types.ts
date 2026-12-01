@@ -1,6 +1,8 @@
 export interface Project {
   title: string;
   description: string;
+  problemStatement: string;
+  highlights?: string[];
   technologies: string[];
   link?: string;
   link2?: string;
