@@ -6,6 +6,7 @@ export interface Project {
   link2?: string;
   type: string;
   images?: string[];
+  video?: string;
 }
 
 export interface SkillCategory {

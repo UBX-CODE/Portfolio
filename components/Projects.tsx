@@ -78,9 +78,19 @@ const ProjectCard = ({ project, index }: { project: any; index: number; key?: an
           <span className="absolute bottom-0 left-0 -translate-x-1/2 translate-y-1/2 text-brand-charcoal/40 font-mono text-xs select-none pointer-events-none z-20">+</span>
           <span className="absolute bottom-0 right-0 translate-x-1/2 translate-y-1/2 text-brand-charcoal/40 font-mono text-xs select-none pointer-events-none z-20">+</span>
 
-          {/* Image with ScrollReveal and subtle parallax */}
+          {/* Media with ScrollReveal and subtle parallax */}
             <motion.div style={{ y: imgY }} className="w-full h-full overflow-hidden relative border border-dashed border-brand-charcoal/15 bg-brand-charcoal/[0.02]">
-              {project.images && project.images.length > 0 ? (
+              {project.video ? (
+                <video
+                  src={project.video}
+                  poster={project.images?.[0]}
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  className="w-full h-full object-cover shadow-sm md:shadow-2xl transition-all duration-1000 ease-out scale-100 hover:scale-105"
+                />
+              ) : project.images && project.images.length > 0 ? (
                 <img
                   src={project.images[0]}
                   alt={project.title}

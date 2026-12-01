@@ -29,6 +29,7 @@ export const RESUME_DATA = {
       technologies: ["React.js", "TailwindCSS", "Node.js", "Express.js", "TypeScript", "PostgresSQL", "Redis", "RoboMQ"],
       link: "https://github.com/UBX-CODE/Cloudora",
       link2: "https://cloudoraa.vercel.app",
+      video: "/cloudora-promo-15s.mp4",
       images: [ "/Cloudora.png"]
     },
     {
