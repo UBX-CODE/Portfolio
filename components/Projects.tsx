@@ -88,7 +88,7 @@ const ProjectCard = ({ project, index }: { project: any; index: number; key?: an
                   loop
                   muted
                   playsInline
-                  className="w-full h-full object-cover shadow-sm md:shadow-2xl transition-all duration-1000 ease-out scale-100 hover:scale-105"
+                  className="w-full h-full shadow-sm md:shadow-2xl transition-all duration-1000 ease-out scale-100 hover:scale-105"
                 />
               ) : project.images && project.images.length > 0 ? (
                 <img
